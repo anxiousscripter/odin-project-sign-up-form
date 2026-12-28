@@ -1,0 +1,210 @@
+@font-face {
+	font-family: 'Norse';
+	src: url('assets/fonts/Norse.woff2') format('woff2');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Norse';
+	src: url('assets/fonts/Norse-Bold.woff2') format('woff2');
+	font-weight: bold;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--font-sty-brand: 'Norse', sans-serif;
+	--font-sty-body:
+		system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+		Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+	/* backgrounds */
+	--bg-col-green: #596d48;
+
+	/* font sizes */
+	--font-xs: 0.8rem;
+	--font-sm: 0.9rem;
+	--font-normal: 1rem;
+
+	/* lines */
+	--border-col-main: #e5e7eb;
+	--outline-col-focus: #87cefa;
+	--border-col-error: #ff0000;
+
+	/* shadows */
+	--shadow-soft: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+img {
+	max-width: 100%;
+	display: inline-block;
+}
+
+input,
+button {
+	font: inherit;
+}
+
+body {
+	background-color: #f8f8f8;
+	font-family: var(--font-sty-body);
+	height: 100vh;
+	display: flex;
+}
+
+main {
+	flex: 1;
+	display: flex;
+}
+
+.image-wrapper {
+	flex: 0 0 380px;
+	background-image: url(assets/images/bg_image.jpg);
+	background-position: top;
+	background-size: cover;
+	background-repeat: no-repeat;
+	position: relative;
+}
+
+.overlay {
+	background-color: rgba(0, 0, 0, 0.4);
+	color: #fff;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0.5rem 0;
+	position: absolute;
+	top: 20%;
+	left: 0;
+	right: 0;
+}
+
+.overlay img {
+	width: 50px;
+	height: auto;
+}
+
+.logo {
+	font-family: var(--font-sty-brand);
+	font-size: 3em;
+	margin-left: 0.5rem;
+}
+
+.credit {
+	text-align: center;
+	color: #f8f8f8;
+	position: absolute;
+	bottom: 1rem;
+	left: 0;
+	right: 0;
+}
+
+.credit a {
+	color: #f8f8f8;
+}
+
+.body-wrapper {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.body-wrapper > * {
+	padding: 2rem;
+}
+
+.form-header {
+	font-weight: 500;
+}
+
+.form-header p {
+	width: 53ch;
+}
+
+.form-header p:first-child {
+	margin-bottom: 1rem;
+}
+
+form {
+	background-color: #fff;
+	box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+}
+
+form p {
+	font-size: 1.2rem;
+	font-weight: 500;
+	margin-bottom: 1rem;
+}
+
+form p + div {
+	max-width: 50%;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 2rem;
+}
+
+.input-box {
+	display: flex;
+	flex-direction: column;
+}
+
+form label {
+	text-transform: uppercase;
+	font-size: 0.8rem;
+	letter-spacing: 1px;
+}
+
+input {
+	font-size: var(--font-sm);
+	border: 1px solid var(--border-col-main);
+	outline: 1px solid transparent;
+	border-radius: 2px;
+	padding: 0.2rem 0.1rem;
+	padding-inline: 0.5rem;
+}
+
+input:focus {
+	border-color: transparent;
+	outline-color: var(--outline-col-focus);
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+input[type='email']:user-invalid,
+input[type='password']:user-invalid {
+	outline-color: var(--border-col-error);
+}
+
+button[type='submit'] {
+	background-color: var(--bg-col-green);
+	color: #fff;
+	font-weight: 600;
+	border: none;
+	border-radius: 6px;
+	margin-bottom: 1rem;
+	padding: 0.8rem 2.5rem;
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+	cursor: pointer;
+}
+
+.log-in-link {
+	color: var(--bg-col-green);
+	font-weight: 600;
+}
+
+button[type='submit']:hover,
+.log-in-link:hover {
+	opacity: 0.85;
+}
